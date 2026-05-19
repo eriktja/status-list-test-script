@@ -9,6 +9,7 @@ import requests
 import base64
 import zlib
 import json
+import sys
 
 # ── Configuration ─────────────────────────────────────────────────────────────
 
@@ -122,12 +123,21 @@ def format_index_range(start: int, end_exclusive: int) -> str:
     return f"{start}-{end_inclusive}"
 
 
+def get_endpoint_url() -> str:
+    """Return the endpoint URL from argv when provided, else the default."""
+    if len(sys.argv) > 1:
+        return sys.argv[1]
+    return ENDPOINT_URL
+
+
 # ── Test Runner ────────────────────────────────────────────────────────────────
 
 def run_tests():
-    print(f"Fetching status list from {ENDPOINT_URL} ...\n")
+    endpoint_url = get_endpoint_url()
 
-    resp = requests.get(ENDPOINT_URL, headers={"Accept": "application/statuslist+jwt"}, timeout=5)
+    print(f"Fetching status list from {endpoint_url} ...\n")
+
+    resp = requests.get(endpoint_url, headers={"Accept": "application/statuslist+jwt"}, timeout=5)
     resp.raise_for_status()
 
     token = resp.text.strip()

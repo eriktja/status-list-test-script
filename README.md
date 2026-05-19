@@ -35,18 +35,23 @@ Index range   | Status
 ## Requirements
 
 - Python 3.9+
-- `requests`
+- Dependencies listed in `requirements.txt`
 
 Install the dependency with:
 
 ```bash
-pip install requests
+pip install -r requirements.txt
 ```
 
 ## Usage
 
-1. Edit `ENDPOINT_URL` in [sl_test.py](/Users/erikjarem/Projects/div/status_list_helper/sl_test.py) to point at your endpoint.
-2. Run the script:
+1. Run the script with an explicit endpoint URL:
+
+```bash
+python3 sl_test.py http://your-endpoint/lists/1
+```
+
+2. If no URL is provided, the script falls back to `ENDPOINT_URL` in [sl_test.py](/Users/erikjarem/Projects/div/status_list_helper/sl_test.py).
 
 ```bash
 python3 sl_test.py
