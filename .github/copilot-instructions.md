@@ -47,7 +47,7 @@ Conventions for New Test Code
 
 Running the Script
 pip install requests
-python sl_test.py -url http://your-endpoint/lists/1
+python sl_test.py http://your-endpoint/lists/1
 If no URL is provided, it defaults to ENDPOINT_URL at the top of the file.
 Configure the endpoint by editing ENDPOINT_URL at the top of the file before running; do not assume CLI or fixture-based configuration unless the user asks for it.
 
