@@ -119,7 +119,7 @@ def format_index_range(start: int, end_exclusive: int) -> str:
     end_inclusive = end_exclusive - 1
     if start == end_inclusive:
         return str(start)
-    return f"{start} - {end_inclusive}"
+    return f"{start}-{end_inclusive}"
 
 
 # ── Test Runner ────────────────────────────────────────────────────────────────
@@ -141,10 +141,17 @@ def run_tests():
     print(f"  total entries   : {total_entries}")
     print()
 
-    print("INDEX RANGE : STATUS")
+    ranges = list(iter_status_ranges(raw, bits))
+    range_width = max(len("Index range"), *(len(format_index_range(start, end)) for start, end, _ in ranges))
+    status_width = max(len("Status"), *(len(status_name(bits, value)) for _, _, value in ranges))
 
-    for start, end, value in iter_status_ranges(raw, bits):
-        print(f"{format_index_range(start, end)} : {status_name(bits, value)}")
+    print("Status ranges")
+    print("=" * (range_width + status_width + 3))
+    print(f"{'Index range':<{range_width}} | {'Status':<{status_width}}")
+    print(f"{'-' * range_width}-+-{'-' * status_width}")
+
+    for start, end, value in ranges:
+        print(f"{format_index_range(start, end):<{range_width}} | {status_name(bits, value):<{status_width}}")
 
 
 if __name__ == "__main__":

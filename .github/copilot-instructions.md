@@ -25,16 +25,18 @@ Value1-bit meaning2-bit meaning0VALIDVALID1INVALIDINVALID2—SUSPENDED3—APPLIC
 How to Add Tests
 Print out a truncated version of the status list in the following format
 
-INDEX RANGE          :     STATUS
-------------------------------------
-0       -  7         :     VALID
-8       -  15        :     INVALID
-16      -  23        :     SUSPENDED
-24      -  31        :     APPLICATION_SPECIFIC
-32                   :     INVALID
-33      -  115000    :     VALID
-115001               :     SUSPENDED
-115002  -  200000    :     VALID
+Status ranges
+=======================
+Index range   | Status
+--------------+---------------------
+0-7           | VALID
+8-15          | INVALID
+16-23         | SUSPENDED
+24-31         | APPLICATION_SPECIFIC
+32            | INVALID
+33-115000     | VALID
+115001        | SUSPENDED
+115002-200000 | VALID
 
 Conventions for New Test Code
 
@@ -51,7 +53,7 @@ Configure the endpoint by editing ENDPOINT_URL at the top of the file before run
 
 What Copilot Should Help With
 
-Improving the compact range output for edge cases or large lists
+Improving the compact ASCII table output for edge cases or large lists
 Extending the script to test multiple endpoints or multiple bits configurations in one run
 Writing a pytest-compatible version of the test runner if the project moves to a proper test framework
 Diagnosing bit arithmetic issues — always reference the LSB-first packing from the spec above
